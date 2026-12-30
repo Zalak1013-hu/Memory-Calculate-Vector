@@ -13,8 +13,8 @@ private:
 public:
     Students(T1 i, T2 n)
     {
-        this->id = id;
-        this->name = name;
+        this->id = i;
+        this->name = n;
     }
 
     void display()
@@ -38,7 +38,7 @@ int main()
 
     do
     {
-        cout << endl << "Select Your Choice" << endl;
+        cout << "\nSelect Your Choice" << endl;
         cout << "1. Add Student" << endl;
         cout << "2. Display All Students" << endl;
         cout << "3. Remove Student by ID" << endl;
@@ -58,6 +58,8 @@ int main()
             cin >> name;
 
             students.push_back(Students<int, string>(id, name));
+
+            cout << "Student Added Successfully!" << endl;
             break;
 
         case 2:
@@ -67,7 +69,7 @@ int main()
             }
             else
             {
-                cout << "Student Details" << endl;
+                cout << "\nStudent Details" << endl;
 
                 for (int i = 0; i < students.size(); i++)
                 {
@@ -88,7 +90,9 @@ int main()
                     if (students[i].getId() == id)
                     {
                         students.erase(students.begin() + i);
+
                         cout << "Student removed successfully!" << endl;
+
                         found = true;
                         break;
                     }
@@ -112,9 +116,10 @@ int main()
                 {
                     if (students[i].getId() == id)
                     {
-                        cout << endl
-                             << "Student Found!" << endl;
+                        cout << "\nStudent Found!" << endl;
+
                         students[i].display();
+
                         found = true;
                         break;
                     }
